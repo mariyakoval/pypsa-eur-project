@@ -1,0 +1,9 @@
+data/networks/*.nc
+data/networks/*.zip
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
