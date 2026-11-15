@@ -2,11 +2,7 @@
 
 **Research question:** To what extent does increasing renewable energy penetration affect synchronization stability in the European electricity grid, and how effectively can strategically placed synchronous condensers mitigate the resulting instability?
 
-**Approach:** The PyPSA-Eur transmission network is turned into a weighted graph. Each node is one effective machine with an inertia and a power injection, and the dynamics follow the second-order Kuramoto model:
-
-```
-M_i * theta_i'' = P_i - D_i * theta_i' + sum_j K_ij * sin(theta_j - theta_i)
-```
+**Approach:** The PyPSA-Eur transmission network is turned into a weighted graph. Each node is one effective machine with an inertia and a power injection, and the dynamics follow the second-order Kuramoto model.
 
 ## Data
 
