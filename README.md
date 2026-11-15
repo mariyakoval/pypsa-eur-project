@@ -19,16 +19,13 @@ Each notebook reads the outputs of the previous one from `outputs/`.
 | 03 | `03_experiments.ipynb` | Renewable scenarios, disturbances, vulnerability (basin stability) and the condenser comparison | To do |
 | 04 | `04_results.ipynb` | Statistics and the final figures | To do |
 
-## Project layout
+## Project layout and conventions
 
 ```
 data/networks/    downloaded .nc network files (git-ignored)
 outputs/          nodes.csv, edges.csv, config.json, graph files, figures
 src/              reusable code (model, metrics, scenarios)
 ```
-
-## Units and conventions
-
 - Power in MW, coupling `K` in MW per radian, inertia constants `H` in seconds.
 - Synchronous zone is the largest connected AC component (continental Europe).
 - Seed and carrier classes are defined in `config.json`.
