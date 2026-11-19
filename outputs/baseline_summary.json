@@ -1,0 +1,16 @@
+{
+  "resolution": "elec_s_256_ec_lcopt_Co2L-3H.nc",
+  "snapshots_analysed": 418,
+  "steady_state_found_share": 1.0,
+  "share_needing_relaxed_limits": 0.0,
+  "lines_congested_over_5pct_of_year": 40,
+  "spearman_congestion_vs_vre": -0.07430347881503119,
+  "generator_trip": {
+    "node": "DE1 25",
+    "dP_MW": 3000.0,
+    "relaxation_ms": 356.9660333727111,
+    "tau_slow_ms": 104.07172984627147,
+    "spearman_arrival_vs_distance": 0.5911277291274575,
+    "peak_jump_Hz": 20.643539559302216
+  }
+}
