@@ -1,7 +1,7 @@
 {
   "F0_Hz": 50.0,
   "S_BASE_MW": 100.0,
-  "dispatch": "uniform",
+  "dispatch": "opf",
   "dispatch_seed": 0,
   "loading_factor": 0.6872637495423983,
   "K_definition": "1/X_eff (V=1 pu, lossless, parallel circuits merged)",
