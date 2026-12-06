@@ -1,0 +1,24 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Pagnier and Jacquod(2019{\natexlab{a}})]{pagnier2019inertia}
+L.~Pagnier and P.~Jacquod.
+\newblock Inertia location and slow network modes determine disturbance propagation in large-scale power grids.
+\newblock \emph{PLOS ONE}, 14\penalty0 (3):\penalty0 e0213550, 2019{\natexlab{a}}.
+
+\bibitem[Pagnier and Jacquod(2019{\natexlab{b}})]{pantagruel_zenodo}
+L.~Pagnier and P.~Jacquod.
+\newblock {PanTaGruEl}: a pan-european transmission grid and electricity generation model.
+\newblock Zenodo, version 0.1, 2019{\natexlab{b}}.
+\newblock CC-BY 4.0.
+
+\bibitem[Tyloo et~al.(2019)Tyloo, Pagnier, and Jacquod]{tyloo2019key}
+M.~Tyloo, L.~Pagnier, and P.~Jacquod.
+\newblock The key player problem in complex oscillator networks and electric power grids: resistance centralities identify local vulnerabilities.
+\newblock \emph{Science Advances}, 5\penalty0 (11):\penalty0 eaaw8359, 2019.
+
+\end{thebibliography}

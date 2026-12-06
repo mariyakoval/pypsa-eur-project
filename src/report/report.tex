@@ -1,0 +1,210 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage[font=small,labelfont=it]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\sisetup{detect-all=true,group-separator={,},group-minimum-digits=4}
+\DeclareSIUnit{\pu}{p.u.}
+\graphicspath{{figures/}}
+
+\title{Synchronization stability in the continental European grid\\[0.4em]}
+\author{Mariia and Dávid}
+
+\begin{document}
+\maketitle
+
+\section{Motivation}
+
+In this project we ask how disturbances spread through the European electricity grid and where the grid is most 
+vulnerable. We study this with a second-order 
+Kuramoto model on a realistic network of the continental European grid, and we focus 
+on network structure and statistics rather than engineering detail.
+
+\section{Literature review}
+% TODO: to be written.
+
+\section{Network construction and data preparation}
+\label{sec:network}
+
+\paragraph{Data.}
+We use PanTaGruEl \cite{pagnier2019inertia,tyloo2019key,pantagruel_zenodo}, an open model 
+of the synchronous grid of continental Europe without Great Britain, the Nordic and the 
+Baltic grids. It has 3809 buses, 7343 line records (transformers included) and 618 
+generators, with coordinates, demand, reactance, thermal limits, and inertia and 
+primary-control values per generator. We use the appendix S2 of the original paper as our reference.
+
+Power is in per-unit on $S_\text{base}=\SI{100}{\mega\watt}$, $f_0=\SI{50}{\hertz}$ and 
+$\omega_0=2\pi f_0$.
+
+\paragraph{Graph.}
+Parallel circuits between the same two buses are merged with 
+$1/X_\text{eff}=\sum_c 1/X_c$ and summed thermal limits. This gives 4944 transmission lines, 
+2160 of them with parallel circuits. The graph is connected and sparse (mean degree 2.60, median 2, maximum 10). 
+There are 788 dead-end buses and 986 bridges, of which 454 are single circuits 
+whose outage disconnects part of the grid (Figure~\ref{fig:network}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{network_overview.png}
+  \caption{The network. (a) Buses by voltage level. (b) Demand (circles) and 
+  generation capacity (triangles)}
+  \label{fig:network}
+\end{figure}
+
+\paragraph{Validation.}
+The data contain no missing values, duplicate IDs, self-loops or 
+non-positive reactances. Using a \SI{100}{\mega\watt} base, the 
+inertia and damping parameters agree with the S2 model: 519 of 524 generators above 
+the minimum inertia threshold match the S2 inertia constant $H$ within 1\%, while all 
+3475 loads match the expected damping coefficient ($\alpha=1.5$).
+
+Although the reactance column is labelled in ohms, its values are actually per-unit. 
+After conversion using $V^2/S_{\text{base}}$ and normalization by line length, the 
+resulting reactances are \SI{0.27}{\ohm\per\kilo\meter} at \SI{380}{\kilo\volt} and 
+\SI{0.37}{\ohm\per\kilo\meter} at \SI{220}{\kilo\volt}, matching the S2 
+reference values of 0.265 and \SI{0.360}{\ohm\per\kilo\meter}, respectively.
+
+However, generation capacities in Germany, France and Austria are 
+approximately 15--30\% lower than in S2, and marginal costs differ for lignite 
+(24 vs.\ 16), gas (110 vs.\ 100) and other generation (10 vs.\ 7). We retain the 
+released dataset values and treat generation capacities as approximate.
+
+\paragraph{Model parameters.}
+Each bus is modelled using the swing equation:
+\begin{equation}
+  M_i\ddot\theta_i + D_i\dot\theta_i
+  = P_i - \sum_j K_{ij}\sin(\theta_i-\theta_j).
+\end{equation}
+We define the coupling strength as $K_{ij}=1/X^\text{eff}_{ij}$, 
+assuming a constant voltage of 1\,p.u. The inertia $M_i$ is calculated 
+as the sum of $2HP/\omega_0$ across generators connected to bus $i$, 
+using their maximum capacities rather than actual dispatch. Consequently, 
+it remains constant across operating conditions. Buses without generators 
+(3191 in total) have zero inertia and follow first-order dynamics. 
+The damping $D_i$ combines load damping and generator primary control, 
+while $P_i$ represents the net power injection, calculated as 
+$(\text{generation}_i-\text{demand}_i)/S_\text{base}$.
+
+\paragraph{Dispatch.}
+We use a DC optimal power flow (DC-OPF) to minimise generation costs. 
+The model assumes lossless transmission lines, so total generation must 
+equal total demand, and the sum of all bus injections must equal zero. However, there are three limitations. First, there are only eight distinct marginal costs, so there are multiple optimal dispatch solutions. 
+Second, the network is already close to its transmission limits.
+Third, inertia is calculated using all 618 generators, including those that produce no power.
+
+\paragraph{Frequency response.}
+A loss of 1000 MW gives a steady-state deviation of \SI{28.8}{\milli\hertz}, 
+a response of about \SI{35}{\giga\watt\per\hertz}. The ENTSO-E reference incident 
+(\SI{3000}{\mega\watt}, \SI{200}{\milli\hertz}) requires \SI{15}{\giga\watt\per\hertz}. 
+The model overstates damping, because it counts primary control from about 400 
+generators that already run at full output.
+
+\section{Baseline dynamics}
+\label{sec:dynamics}
+
+\paragraph{Toy grid.}
+The toy grid allows to test a model on a toy grid, that has two generator buses, two 
+consumer buses and five lines. Every line has coupling $K=2$, the largest power it can 
+transmit because $K\sin(\theta_i-\theta_j)$ peaks at \SI{90}{\degree}. After a phase 
+shift of half a radian, the grid returns to its steady state within  
+\SI{15}{\second}. 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{output.png}\\[2pt]
+  \caption{Toy grid experiments. Grid synchronizes after a phase shift.}
+  \label{fig:toy}
+\end{figure}
+When we raise generation and demand by 4\% of their initial value 
+per second, the flows first exceed the thermal limit at 1.51 times the initial power. 
+At 3.03 times no steady state exists: the angles grow without bound, the generators 
+speed up together while the consumers fall behind, and the grid loses synchronism. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{toy_collapse_nt.png}
+  \caption{Toy grid experiments. Generation and demand overload.}
+  \label{fig:toy}
+\end{figure}
+
+After the outage of one line the other lines take over the flow, unless overloaded 
+lines trip. Then two further lines trip at \SI{2.59}{\second} and \SI{2.61}{\second} 
+(outage at \SI{2.0}{\second}) and the grid splits into a generation island and a 
+consumption island. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{toy_cascade_nt.png}
+  \caption{Toy grid experiments. Line outage.}
+  \label{fig:toy}
+\end{figure}
+
+\paragraph{Steady state of the full grid.}
+
+Newton's method converges from zero initial angles to a steady state with a maximum 
+angle difference of \SI{22.7}{\degree}, well below \SI{90}{\degree}. The exact 
+sine-based flows are slightly higher than the linear dispatch flows: 37 of 4944 
+corridors (0.7\%) exceed their thermal limits, by at most 0.9\%, while 81 operate 
+above 95\% of their limits. This indicates very little spare transmission capacity 
+in the reference grid.
+
+\paragraph{Loss of a generator.}
+In the first experient done on the full grid, we remove 1000 MW at the 
+largest plant in Spain, Germany, Italy and Romania. The final frequency offset should 
+be $\Delta f=-\Delta P/(2\pi\sum_i D_i)=\SI{-28.8}{\milli\hertz}$, the model 
+reaches it at $-28.835$ and the grid stays synchronised. The largest deviation of any 
+machine is 0.05 to \SI{0.14}{\hertz}, but recovery is oscillatory and takes 15 to 
+23 seconds until all machine frequencies are within \SI{10}{\milli\hertz} of each 
+other (Figure~\ref{fig:maps}). The response is strongest near the lost plant, but distant regions can also move noticeably: 
+south-east Europe after the Spanish outage and the Iberian peninsula after the 
+Romanian one. After the German outage, almost nothing outside the plant's region moves.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{traces_1.png}
+  \caption{Peak frequency deviation at every bus after the loss of 1000 MW at the plant marked by the star. }
+  \label{fig:maps}
+\end{figure}
+
+
+We repeat the experiment in the 17 countries whose largest plant produces at least 
+1000 MW. We measure the largest deviation of any machine from the inertia-weighted mean 
+frequency, the share of machines deviating by 
+more than \SI{10}{\milli\hertz}, and the settling time. The location is described by 
+the mean effective resistance from the plant to 300 random reference buses, computed 
+from the grounded Laplacian as $R_{bj}=G_{bb}+G_{jj}-2G_{bj}$, and by the inertia at 
+the lost bus. The grid re-synchronises in all 17 cases. The peak deviation ranges 
+from \SI{43}{\milli\hertz} in Germany to \SI{417}{\milli\hertz} in Luxembourg, and the 
+settling time from \SI{14.5}{\second} to \SI{30.3}{\second} (Figure~\ref{fig:scatter}).
+
+To understand these differences, we examine how the response relates to local 
+inertia and network position. The Spearman correlation of the peak deviation is $+0.71$ with resistance and $-0.87$ 
+with local inertia; settling time correlates with resistance at $+0.84$. Resistance 
+and inertia are correlated ($-0.56$), so we also computed partial rank correlations. 
+Inertia dominates the peak deviation ($-0.81$ given resistance, against $+0.55$ for 
+resistance given inertia), and resistance dominates the settling time ($+0.75$ against 
+$-0.33$). 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{scatter_small.png}
+  \caption{Peak deviation of any machine from the mean frequency for 17 outage locations, against (a) mean effective resistance of the lost plant and (b) inertia at the lost bus (logarithmic axis).}
+  \label{fig:scatter}
+\end{figure}
+
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+
+\end{document}
