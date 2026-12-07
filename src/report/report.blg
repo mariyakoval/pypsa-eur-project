@@ -3,9 +3,10 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: report.aux
 The style file: plainnat.bst
 Database file #1: references.bib
+Warning--I didn't find a database entry for "entsoe2017oscillations"
 You've used 3 entries,
             2773 wiz_defined-function locations,
-            611 strings with 5361 characters,
+            612 strings with 5383 characters,
 and the built_in function-call counts, 1359 in all, are:
 = -- 118
 > -- 72
@@ -44,3 +45,4 @@ warning$ -- 0
 while$ -- 11
 width$ -- 0
 write$ -- 47
+(There was 1 warning)
