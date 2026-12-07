@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.3.15)  6 DEC 2026 22:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.3.15)  7 DEC 2026 09:24
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -504,7 +504,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<figures/network_overview.png, id=23, 932.283pt x 392.886pt>
+<figures/network_overview.png, id=27, 932.283pt x 392.886pt>
 File: figures/network_overview.png Graphic file (type png)
 <use figures/network_overview.png>
 Package pdftex.def Info: figures/network_overview.png  used on input line 58.
@@ -514,17 +514,17 @@ Package pdftex.def Info: figures/network_overview.png  used on input line 58.
 [1
 
 {/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./figures/network_overview.png>]
-<figures/output.png, id=52, 1135.296pt x 269.37pt>
+<figures/output.png, id=56, 1135.296pt x 269.37pt>
 File: figures/output.png Graphic file (type png)
 <use figures/output.png>
 Package pdftex.def Info: figures/output.png  used on input line 123.
 (pdftex.def)             Requested size: 434.5298pt x 103.09738pt.
-<figures/toy_collapse_nt.png, id=53, 1628.0825pt x 364.36125pt>
+<figures/toy_collapse_nt.png, id=57, 1628.0825pt x 364.36125pt>
 File: figures/toy_collapse_nt.png Graphic file (type png)
 <use figures/toy_collapse_nt.png>
 Package pdftex.def Info: figures/toy_collapse_nt.png  used on input line 134.
 (pdftex.def)             Requested size: 434.5298pt x 97.24466pt.
-<figures/toy_cascade_nt.png, id=54, 1661.20625pt x 364.36125pt>
+<figures/toy_cascade_nt.png, id=58, 1661.20625pt x 364.36125pt>
 File: figures/toy_cascade_nt.png Graphic file (type png)
 <use figures/toy_cascade_nt.png>
 Package pdftex.def Info: figures/toy_cascade_nt.png  used on input line 146.
@@ -532,12 +532,12 @@ Package pdftex.def Info: figures/toy_cascade_nt.png  used on input line 146.
 
 
 [2 <./figures/output.png> <./figures/toy_collapse_nt.png>]
-<figures/traces_1.png, id=70, 678.024pt x 549.909pt>
+<figures/traces_1.png, id=74, 678.024pt x 549.909pt>
 File: figures/traces_1.png Graphic file (type png)
 <use figures/traces_1.png>
 Package pdftex.def Info: figures/traces_1.png  used on input line 173.
 (pdftex.def)             Requested size: 283.39244pt x 229.84421pt.
-<figures/scatter_small.png, id=72, 520.344pt x 151.767pt>
+<figures/scatter_small.png, id=76, 520.344pt x 151.767pt>
 File: figures/scatter_small.png Graphic file (type png)
 <use figures/scatter_small.png>
 Package pdftex.def Info: figures/scatter_small.png  used on input line 199.
@@ -556,21 +556,21 @@ L3 programming layer <2025-01-18>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 67FD5C6EF3CD27935BDCD2E4635A299C;615.
+(rerunfilecheck)             Checksum: D1E5EC05AB7635D2AD2968C79BF78F74;713.
  ) 
 Here is how much of TeX's memory you used:
- 18175 strings out of 473190
- 352328 string characters out of 5704335
+ 18179 strings out of 473190
+ 352370 string characters out of 5704335
  751278 words of memory out of 5000000
- 41209 multiletter control sequences out of 15000+600000
+ 41210 multiletter control sequences out of 15000+600000
  574140 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,7n,80p,1065b,1039s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb>
-Output written on report.pdf (4 pages, 1382323 bytes).
+Output written on report.pdf (4 pages, 1383737 bytes).
 PDF statistics:
- 169 PDF objects out of 1000 (max. 8388607)
- 117 compressed objects within 2 object streams
- 29 named destinations out of 1000 (max. 500000)
- 9791 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 176 PDF objects out of 1000 (max. 8388607)
+ 124 compressed objects within 2 object streams
+ 32 named destinations out of 1000 (max. 500000)
+ 9799 words of extra memory for PDF output out of 10000 (max. 10000000)
 
