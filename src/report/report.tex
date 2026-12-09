@@ -201,6 +201,74 @@ $-0.33$).
   \label{fig:scatter}
 \end{figure}
 
+\paragraph{Line outages.}
+
+This part of our project looks at what happens to the European power grid when a single transmission line fails. In short: the grid handles a typical outage easily, but at a few weak spots a single outage is enough to bring it down.
+
+We remove one transmission circuit at a time from the intact reference grid and ask how the flows redistribute and whether the machines stay synchronised. Where two buses are joined by parallel circuits, only one of them is removed, so the line stays in place with a reduced coupling and limit; a single-circuit line disappears. The 454 single circuits on bridges are skipped, because their outage disconnects part of the grid and leaves no common steady state to compare with. This leaves 6889 outages.
+
+\subparagraph{Static screening:}
+
+For each outage we solve the new steady state and measure the loading of every remaining line, i.e.\ its flow divided by its (possibly reduced) thermal limit. The severity of an outage is the largest increase in loading of any line, in percentage points. We use the increase rather than the final loading because several lines already run at their limit in the reference state. All 6889 outages have a steady state with every angle difference below \SI{90}{\degree}. Figures~\ref{fig:severity_hist} and~\ref{fig:severity_map} summarise the screening: the first shows how the severities are distributed, the second where the severe outages are located. The distribution is strongly skewed. Half of the outages have a severity of at most 8 points (the median), 90\% stay below 34 points and 99\% below 75 points, so only about 70 outages are more severe than that. 272 outages raise the loading of some line by more than 50 points and 19 by more than 100 points. Each outage is counted separately: in 219 of the 6889 cases, the outage leaves at least one line above 125\% of its thermal limit. All ten most severe outages are single circuits, three of them transformers between voltage levels; the worst, Avoine--Chinon~B in France, raises a neighbouring line to 395\% of its limit. The severe outages are spread over the continent but concentrate where few parallel paths exist, in Spain, southern Italy, the Balkans and along the French coast (Figure~\ref{fig:severity_map}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{severity_hist.png}
+  \caption{Distribution of outage severity, the largest loading increase of any line (logarithmic count axis).}
+  \label{fig:severity_hist}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{severity_map.png}
+  \caption{Map of the European power grid showing the severity of losing each line. Every line is coloured by how severe it is to lose it: pale yellow is harmless, dark red is above 100 points. Severe lines are also drawn thicker, and the 10 most severe are labeled by their names.}
+  \label{fig:severity_map}
+\end{figure}
+
+\subparagraph{Dynamic screening:}
+
+The screening shows the new steady state but not whether the grid reaches it. We simulate 60 outages for \SI{40}{\second} with the second-order model: the 20 most severe (one per line) and 40 chosen at random with a fixed seed. Loss of synchronism is declared when the angle difference across any line passes \SI{180}{\degree}, and the settling time is measured as in Section~\ref{sec:dynamics} (all machine frequencies within \SI{10}{\milli\hertz} of each other). Figure~\ref{fig:dynamic} gives an overview of the 60 runs: the peak frequency deviation against the static severity (a), the settling times (b) and the locations of the simulated outages (c).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{dynamic_results.png}
+  \caption{Dynamic simulation of 60 outages. (a) Peak frequency deviation against static severity; crosses mark loss of synchronism, whose peak is recorded only until the slip. (b) Settling time of the re-synchronised cases. (c) Location of the simulated outages.}
+  \label{fig:dynamic}
+\end{figure}
+
+After all 40 random outages the grid recovered by itself, and the frequency barely moved (median 0.005~Hz). Of the 20 most severe, 4 led to loss of synchronism: two Spanish (Fausita--La Asomada, La Asomada--Unlabeled\_697), one Italian (Malcontenta) and one French (Warande--Gravelines) circuit, all stand-alone. They happened within one and a half seconds.
+
+The 16 survivors swung hard (median 0.30~Hz) and needed about 22 seconds to calm down. The quick severity screening predicted the dangerous cases well, but not perfectly: the grid survived the outage that was statically the most severe (Avoine--Chinon~B).
+
+Figure~\ref{fig:dynamic} has three panels:
+\begin{itemize}
+  \item \textit{(a) left:} each dot is one outage. Horizontally the severity, vertically the peak frequency deviation (on a log scale). Bottom left are the random outages, top right the severe ones: the higher the severity, the larger the swing in general. The red crosses are losses of synchronism.
+  \item \textit{(b) middle:} settling times. Most blue (random) outages calm down within 2 seconds; the red (severe) ones need 10--36 seconds.
+  \item \textit{(c) right:} where the simulated outages are on the map. The green dots are spread across the whole continent; the two Spanish losses of synchronism almost overlap.
+\end{itemize}
+
+In Figure~\ref{fig:slip} each row is one outage: at the top the four losses of synchronism, at the bottom for comparison the survivor with the largest swing (Gutinas--Bacau Sud). In the \textit{left panel} every thin line is the frequency of one generator: 0 is exactly 50~Hz, +0.1 is 50.1~Hz. As long as the lines run tightly together around 0, the generators are in sync. The \textit{right panel} shows the largest slip on any line: the dotted line is the 90-degree limit, the dashed red one the 180-degree limit. How to read it: in the top four rows, after about 1--1.5 seconds, a smaller red group breaks away from the blue mass, and at the same moment the black curve crosses 180 degrees: this is the loss of synchronism. In the bottom row the lines slowly draw together around 0, and the curve stays around 30 degrees throughout. The curve can rise above 400 degrees because the slip is counted continuously (360 degrees is a lead of one full cycle): the two sides now turn at different frequencies, so the faster side pulls further and further ahead and does not return to 90 degrees. The grey part is therefore no longer realistic: in reality the protection would split the grid there.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{loss_of_synchronism.png}
+  \caption{The four losses of synchronism and, at the bottom, the survivor with the largest swing. Left: frequency deviation of all 618 machines; red are machines faster than the inertia-weighted mean at the moment of the slip. Right: largest angle difference across any line, with \SI{90}{\degree} (dotted) and \SI{180}{\degree} (dashed). After the slip (grey) the simulation is continued without protection and is no longer physical.}
+  \label{fig:slip}
+\end{figure}
+
+Figure~\ref{fig:film} shows four snapshots on the map in each row. Every dot is a substation, the green star is the lost circuit. The colour shows whether, at that moment, the frequency there is slightly above 50~Hz (red: the nearby generators have sped up) or below it (blue: they have slowed down). The scale is in mHz, a thousandth of a Hz (+25~mHz = 50.025~Hz), and differs between the rows (about $\pm$75~mHz at the top, $\pm$13~mHz at the bottom), so colours can only be compared within a row. How to read it: in the top row (Warande--Gravelines) the disturbance starts around the star, and by 1.4 seconds western France turns red and the rest of the grid blue: this is how a grid splits in two. In the bottom row (Gutinas--Bacau Sud) the disturbance stays in Romania and has almost completely died out by 15 seconds.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{film_lost_synchronism.png}\\[2pt]
+  \includegraphics[width=0.92\textwidth]{film_survivor.png}
+  \caption{Film strips: Warande--Gravelines, loss of synchronism (top); Gutinas--Bacau Sud, survivor (bottom).}
+  \label{fig:film}
+\end{figure}
+
+\subparagraph{Concluson of the line outages:} The grid barely notices a typical line outage: for the random outages the frequency moved by a few thousandths of a Hz in the median and by at most 0.13~Hz, and the grid always recovered by itself. There are, however, a few weak spots, mostly stand-alone lines in Spain, Italy and France with no parallel partner. There a single outage is enough to make the generators fall out of step within one and a half seconds. The quick static screening predicted well, but not perfectly, which outages would also be dangerous over time. The results should be read with care, because in the starting state several lines were already running at the edge of their capacity, so a real grid operated with a reserve would probably do better.
+
+
 \section{Frequency oscillations}
 \label{sec:oscillations}
 
