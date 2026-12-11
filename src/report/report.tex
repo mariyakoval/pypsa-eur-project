@@ -272,10 +272,22 @@ Figure~\ref{fig:film} shows four snapshots on the map in each row. Every dot is 
 \section{Frequency oscillations}
 \label{sec:oscillations}
 
-For a loss of \SI{1000}{\mega\watt} in a \SI{356}{\giga\watt} grid the angles move by only a few degrees, so a linearised model should describe the nonlinear simulation well. The response is then a sum of damped oscillations, called modes, and we can ask mode by mode at which frequencies the grid swings, which regions swing against each other, and how large the swing is for a given plant.
+For a loss of 1000MW in a 356GW grid the angles move by 
+only a few degrees, so a linear model should closely approximate the nonlinear simulation. 
+The response can be broken down into damped oscillations, called modes. Each mode shows 
+the oscillation frequency, which regions swing against each other, and how strongly a 
+plant contributes to the oscillation.
 
 \paragraph{Modes.}
-Linearisation around the steady state gives 4427 state variables (3809 bus angles and 618 machine speeds). Each mode has an eigenvalue $\lambda=-\sigma+i\,2\pi f$ with frequency $f$ and decay rate $\sigma$, and fades as $e^{-\sigma t}$. The right eigenvector shows where a mode is visible and the left eigenvector where a disturbance excites it. We find 617 oscillating modes between \SI{0.19}{\hertz} and \SI{27.8}{\hertz}, one non-oscillating mode in which all machines slow down together (e-folding time \SI{3.3}{\second}) and a zero mode for the angle reference. This gives one mode per machine; the 3191 buses without a machine add only very fast first-order modes, which we do not record. Table~\ref{tab:bands} groups the modes. The slowest three have e-folding times of 6.3 to \SI{7.0}{\second}, so a slow swing needs about twenty seconds to fade. The two slowest modes, at \SI{0.19}{\hertz} and \SI{0.24}{\hertz}, are of the same order as the east-west and north-south swings of about \SI{0.15}{\hertz} and \SI{0.25}{\hertz} reported for the real grid \cite{entsoe2017oscillations}. The model has no voltage regulators or stabilisers, so frequencies and decay rates are properties of the model.
+Linearisation around the steady state gives 4427 state variables (3809 bus angles and 618 
+machine speeds). Each mode has an eigenvalue $\lambda=-\sigma+i\,2\pi f$ with frequency 
+$f$ and decay rate $\sigma$, and fades as $e^{-\sigma t}$. The right eigenvector shows 
+where a mode is visible and the left eigenvector where a disturbance excites it. 
+We find 617 oscillating modes between \SI{0.19}{\hertz} and \SI{27.8}{\hertz}, one 
+non-oscillating mode in which all machines slow down together (e-folding time 
+3.3s) and a zero mode for the angle reference. Table~\ref{tab:bands} groups the modes. 
+The slowest three have e-folding times of 6.3 to \SI{7.0}{\second}, so a slow swing needs 
+about twenty seconds to fade.
 
 \begin{table}[htbp]
   \centering
@@ -294,7 +306,15 @@ Linearisation around the steady state gives 4427 state variables (3809 bus angle
 \end{table}
 
 \paragraph{Spatial pattern.}
-In the slowest mode Iberia swings against south-eastern and eastern Europe, while France and central Europe sit near the line where nothing moves (Figure~\ref{fig:shapes}). The second mode has Iberia and the south-east swinging together against Italy and the north-west, and the third is mostly southern Italy alone. The core of the grid (France, Germany, Benelux) takes little part in slow swings, and the ends of the grid carry the largest amplitudes. The share of machines taking part falls with frequency: about a third for the two slowest modes, 3\% at \SI{1}{\hertz} and 0.4\% at \SI{5}{\hertz}. A plant loss thus excites fast local modes next to the plant and slow shared modes everywhere, and a distant region sees almost only the slow part.
+In the slowest mode Iberia swings against south-eastern and eastern Europe, while 
+France and central Europe sit near the line where nothing moves (Figure~\ref{fig:shapes}). 
+The second mode has Iberia and the south-east swinging together against Italy and the 
+north-west, and the third is mostly southern Italy alone. The core of the grid (France, 
+Germany, Benelux) takes little part in slow swings, and the ends of the grid carry the 
+largest amplitudes. The share of machines taking part falls with frequency: about a third 
+for the two slowest modes, 3\% at \SI{1}{\hertz} and 0.4\% at \SI{5}{\hertz}. Losing a 
+plant triggers fast oscillations nearby and slower oscillations across the grid. 
+Distant regions mainly experience the slower oscillations.
 
 \begin{figure}[htbp]
   \centering
@@ -303,32 +323,101 @@ In the slowest mode Iberia swings against south-eastern and eastern Europe, whil
   \label{fig:shapes}
 \end{figure}
 
-\paragraph{Does the linear model hold?}
+\paragraph{Validating the linear model.}
 After a loss $\Delta P$ at bus $b$, the frequency at machine $i$ is
 \begin{equation}
   f_i(t)=\frac{1}{2\pi}\sum_k \eta_k \operatorname{Re}\!\big[c_k\,v_{k,i}\,e^{\lambda_k t}\big],\qquad c_k=\overline{w_{k,b}}\,\Delta P/M_b,
 \end{equation}
-where $v_{k,i}$ is the visibility of mode $k$ at $i$, $w_{k,b}$ its excitation at $b$, and $\eta_k$ is 2 for oscillating modes and 1 otherwise. At the 17 outage sites of Section~\ref{sec:dynamics}, the sum of modes is within 2.3\% of the nonlinear peak deviation at 15 sites (median 0.8\%). Slovakia (5.4\%) and Bulgaria (17\%) are exceptions. A tenfold smaller loss shrinks their differences about 70-fold, not tenfold, so they come from nonlinearity at weakly connected plants and not from missing modes. The peak swing agrees with the nonlinear scan of Section~\ref{sec:dynamics} within 0.9\%, but later swings can be underestimated at weak connections. Near the lost plant the response is a sharp jolt made of many modes; far away it is a slower wave dominated by a few modes. After a loss in Spain, the summed inter-area amplitude is \SI{41}{\milli\hertz} at the plant, \SI{6}{\milli\hertz} at the machine at median distance (which lies near the line where the slowest mode hardly moves) and \SI{50}{\milli\hertz} at the farthest machine.
+where $v_{k,i}$ is the visibility of mode $k$ at $i$, $w_{k,b}$ its excitation at $b$, 
+and $\eta_k$ is 2 for oscillating modes and 1 otherwise. At the 17 outage sites of 
+Section~\ref{sec:dynamics}, the sum of modes is within 2.3\% of the nonlinear peak 
+deviation at 15 sites (median 0.8\%). Slovakia (5.4\%) and Bulgaria (17\%) are exceptions.
+A tenfold smaller loss reduces the differences by about 70 times. This suggests they are 
+caused by nonlinear effects at weakly connected plants, not by missing modes. 
+The peak swing agrees with the nonlinear scan of Section~\ref{sec:dynamics} within 
+0.9\%, but later swings can be underestimated at weak connections. Near the lost plant, 
+the response is a sudden disturbance involving many modes. Farther away, it becomes a slower wave 
+dominated by a few modes. After a loss in Spain, the total inter-area oscillation 
+amplitude is 41 mHz at the plant, 6 mHz at the machine halfway across the grid, and 
+50 mHz at the farthest machine.
 
 \paragraph{Scan over all machines.}
-We use the modes as a shortcut and remove \SI{1000}{\mega\watt} at each of the 618 machine buses, recording the largest deviation of any machine from the inertia-weighted mean frequency within \SI{40}{\second}. Only 114 plants dispatch at least \SI{1000}{\mega\watt}, so for the others the result is a sensitivity per \SI{1000}{\mega\watt} and not a possible loss. Nonlinear runs for the eight most sensitive and eight random large plants agree with the shortcut (median 0.2\% and at most 2.9\% difference), and all 16 re-synchronise.
+We use the modes to simplify the analysis. We simulate a 1000 MW loss at each of the 
+618 machine buses and record the largest frequency deviation from the grid-wide average 
+within 40 seconds. Only 114 plants generate at least 1000 MW, so for the others, the 
+results show sensitivity to a hypothetical loss rather than a possible real outage. 
+Nonlinear simulations of the eight most sensitive and eight randomly selected large 
+plants confirm that the shortcut is accurate, with a median difference of 0.2\% and a 
+maximum of 2.9\%. All 16 plants re-synchronise.
 
-For the 114 large plants the median peak swing is \SI{144}{\milli\hertz}, 90\% lie between 66 and \SI{392}{\milli\hertz}, and 12 exceed \SI{300}{\milli\hertz} (Figure~\ref{fig:location}). The rank correlation of the peak swing with local inertia is $-0.78$ over all machines and $-0.60$ over the large plants; with electrical remoteness it is $+0.71$ and $+0.79$. In the 17-site scan, inertia seemed more important ($-0.87$ against $+0.71$). Over 114 plants the two matter about equally, so the ranking of the small sample does not carry over. The 20 most sensitive large plants have about half the inertia of a typical one (\SI{0.42}{\pu} against \SI{0.75}{\pu}), and 90\% of them sit on \SI{220}{\kilo\volt} buses, against 25\% of all large plants. The most sensitive is Oberbrunn in Germany (\SI{646}{\milli\hertz}), while the largest German plant in the 17-site scan gives \SI{43}{\milli\hertz}, so choosing one plant per country misses the most vulnerable locations. Inter-area modes produce only 7\% of the peak swing at the median (18\% for large plants), and in about 60\% of cases the largest swing is at the lost machine itself, so the peak swing measures the local jolt.
+Among the 114 large plants, the median peak frequency deviation is 144 mHz, and 12 
+plants exceed 300 mHz. Larger deviations are associated with lower local inertia and 
+greater electrical distance from the rest of the grid. These factors matter about 
+equally across the full sample, unlike the smaller 17-site study, where inertia appeared 
+more important.
+
+The 20 most sensitive plants have roughly half the typical inertia (0.42 vs. 0.75 p.u.), 
+and most are connected to 220 kV buses. The most sensitive plant is Oberbrunn in Germany, 
+with a 646 mHz deviation. Finally, the peak deviation is mainly a local effect because
+inter-area modes contribute only 7\% of the peak on average, and in 60\% of cases the 
+largest deviation occurs at the lost plant itself.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{nb4_location.png}
-  \caption{(a) Peak swing after losing \SI{1000}{\mega\watt} at each machine; large dots are plants that dispatch at least \SI{1000}{\mega\watt}. (b, c) Peak swing against inertia at the lost bus and against its mean effective resistance to the rest of the grid; red dots are the large plants.}
+  \caption{(a) Peak swing after losing \SI{1000}{\mega\watt} at each machine. (b, c) Peak swing against inertia at the lost bus and against its mean effective resistance to the rest of the grid.}
   \label{fig:location}
 \end{figure}
 
 \paragraph{What sets the mode frequency?}
-In a simple oscillator the frequency scales as $1/\sqrt{M}$. Halving the inertia of every machine moves the slowest mode from \SI{0.191}{\hertz} to \SI{0.268}{\hertz}, a factor of 1.40 against the expected 1.41. Removing the idle machines lowers total inertia by 22\% and gives \SI{0.214}{\hertz}, a factor of 1.12 against 1.13; the second and third modes behave the same way. Mode frequencies therefore indicate how much synchronous inertia is online, which we expect to fall when conventional units are replaced by renewable sources. In the model, the dispatch decides which machines are online, so a different dispatch would change the oscillation frequencies and the most vulnerable locations. We have not varied the dispatch.
 
+In a simple oscillator, frequency increases as inertia decreases ($1/\sqrt{M}$). Halving 
+the inertia of all machines raises the slowest mode frequency from 0.191 to 0.268 Hz, 
+almost exactly as predicted. Removing idle machines reduces total inertia by 22\% and 
+raises it to 0.214 Hz, and the second and third modes show similar changes. This means 
+that mode frequencies can indicate how much synchronous inertia is online. 
+Since we did not test different dispatch scenarios, the most vulnerable 
+locations may change under different operating conditions.
 
 \section{Reflections}
     \paragraph{Dávid}
     \paragraph{Mariia}
+
+    This project has challenged my ability to study a technical topic from scratch and 
+    use complex mathematical and computational models to understand its dynamics. 
+    We started with a research question related to renewable generation, inertia loss, and
+    synchronous condensers, but pivoted to disturbance propagation, oscillation modes, and line failures,
+    after discovering how complex the European grid is and how many moving parts it has.
+    
+    I was mainly responsible for data preprocessing, generator outage simulations, and mode
+    analysis, and I can confidently say that processing the data and applying the 
+    Kuramoto model to the European grid has been the hardest part. For example,
+    we found out that dispatch was not present in the original dataset, and we had to implement a DC optimal power flow to get a realistic dispatch.
+    However, before doing it, wwe had to consider other dispatch methods, and learned
+    to make educated decisions about the methodology, based on the goal of the project.
+    The second hardest part was to interpret the results of Kuramoto model simulations, 
+    because the behavior of the system is not always intuitive. I found if valuable to discuss the project with a person who is more competent in this field,
+    and get guidance on how ot move forward. 
+
+    Something I found surprising was how well the linearised model approximates the nonlinear dynamics, 
+    and how well the mode analysis explains the dynamics of the system. Network concepts
+    we learned in the first part of the course, such as remoteness, connectivity, and bridges, were very useful to 
+    interpret the results. Electrical remoteness helped explain why the same 1000 MW loss
+    has a different footprint depending on where the plant is, and connectivity showed that
+    the weak spots of the grid are the single lines with no parallel partner. 
+
+    The Kuramoto model helped us capture the general dynamics of the system, but it fell short
+    in representing the engineering detail of a real grid. For instance, it has no voltage regulators or stabilisers,
+    so the frequencies and decay rates we report belong to the model rather than to the real grid,
+    and the damping is probably overstated. Since it treats every node in a simplified way,
+    the load dynamics and protection are not captured. However,it gave a good baseline to start the
+    investigation of weak parts of the grid.
+
+    Looking ahead, it qould be interesting to study how the grid behaves under different dispatch scenarios, 
+    and how the weak spots change with different operating conditions if we account for stated limitations.
+    Through this project, I undoubtedly improved my ability to work with complex data, apply mathematical models,
+    interpret the results in a meaningful way, and communicate technical findings effectively.
+    
 
 \bibliographystyle{plainnat}
 \bibliography{references}
