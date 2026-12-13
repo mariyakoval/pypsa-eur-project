@@ -29,7 +29,7 @@
 
 In this project we ask how disturbances spread through the European electricity grid and where the grid is most 
 vulnerable. We study this with a second-order 
-Kuramoto model on a realistic network of the continental European grid, and we focus 
+Kuramoto model on a network of the continental European grid, and we focus 
 on network structure and statistics rather than engineering detail.
 
 \section{Literature review}
@@ -77,21 +77,17 @@ and modal structure.
 \label{sec:network}
 
 \paragraph{Data.}
-We use PanTaGruEl \cite{pagnier2019inertia,tyloo2019key}, an open model 
+We use PanTaGruEl \cite{pagnier2019inertia,tyloo2019key}, a model 
 of the synchronous grid of continental Europe without Great Britain, the Nordic and the 
-Baltic grids. It has 3809 buses, 7343 line records (transformers included) and 618 
+Baltic grids. It has 3809 buses, 7343 lines, and 618 
 generators, with coordinates, demand, reactance, thermal limits, and inertia and 
-primary-control values per generator. We use the appendix S2 of the original paper as our reference.
-
-Power is in per-unit on $S_\text{base}=\SI{100}{\mega\watt}$, $f_0=\SI{50}{\hertz}$ and 
+primary-control values per generator. We use the appendix S2 of the original paper as our reference. Power is in per-unit on $S_\text{base}=\SI{100}{\mega\watt}$, $f_0=\SI{50}{\hertz}$ and 
 $\omega_0=2\pi f_0$.
 
-\paragraph{Graph.}
+\paragraph{Network.}
 Parallel circuits between the same two buses are merged with 
 $1/X_\text{eff}=\sum_c 1/X_c$ and summed thermal limits. This gives 4944 transmission lines, 
-2160 of them with parallel circuits. The graph is connected and sparse (mean degree 2.60, median 2, maximum 10). 
-There are 788 dead-end buses and 986 bridges, of which 454 are single circuits 
-whose outage disconnects part of the grid (Figure~\ref{fig:network}).
+2160 of them with parallel circuits. The graph is connected and sparse (mean degree 2.60, median 2, maximum 10) (Figure~\ref{fig:network}).
 
 \begin{figure}[H]
   \centering
@@ -104,7 +100,7 @@ whose outage disconnects part of the grid (Figure~\ref{fig:network}).
 \paragraph{Validation.}
 The data contain no missing values, duplicate IDs, self-loops or 
 non-positive reactances. Using a \SI{100}{\mega\watt} base, the 
-inertia and damping parameters agree with the S2 model: 519 of 524 generators above 
+inertia and damping parameters are the same ast he S2 model: 519 of 524 generators above 
 the minimum inertia threshold match the S2 inertia constant $H$ within 1\%, while all 
 3475 loads match the expected damping coefficient ($\alpha=1.5$).
 
@@ -113,11 +109,6 @@ After conversion using $V^2/S_{\text{base}}$ and normalization by line length, t
 resulting reactances are \SI{0.27}{\ohm\per\kilo\meter} at \SI{380}{\kilo\volt} and 
 \SI{0.37}{\ohm\per\kilo\meter} at \SI{220}{\kilo\volt}, matching the S2 
 reference values of 0.265 and \SI{0.360}{\ohm\per\kilo\meter}, respectively.
-
-However, generation capacities in Germany, France and Austria are 
-approximately 15--30\% lower than in S2, and marginal costs differ for lignite 
-(24 vs.\ 16), gas (110 vs.\ 100) and other generation (10 vs.\ 7). We retain the 
-released dataset values and treat generation capacities as approximate.
 
 \paragraph{Model parameters.}
 Each bus is modelled using the swing equation:
@@ -142,13 +133,6 @@ equal total demand, and the sum of all bus injections must equal zero. However, 
 Second, the network is already close to its transmission limits.
 Third, inertia is calculated using all 618 generators, including those that produce no power.
 
-\paragraph{Frequency response.}
-A loss of 1000 MW gives a steady-state deviation of \SI{28.8}{\milli\hertz}, 
-a response of about \SI{35}{\giga\watt\per\hertz}. The ENTSO-E reference incident 
-(\SI{3000}{\mega\watt}, \SI{200}{\milli\hertz}) requires \SI{15}{\giga\watt\per\hertz}. 
-The model overstates damping, because it counts primary control from about 400 
-generators that already run at full output.
-
 \section{Baseline dynamics}
 \label{sec:dynamics}
 
@@ -166,7 +150,7 @@ shift of half a radian, the grid returns to its steady state within
 \end{figure}
 When we raise generation and demand by 4\% of their initial value 
 per second, the flows first exceed the thermal limit at 1.51 times the initial power. 
-At 3.03 times no steady state exists: the angles grow without bound, the generators 
+At 3.03 times no steady state exists, as the angles grow without bound, the generators 
 speed up together while the consumers fall behind, and the grid loses synchronism. 
 
 \begin{figure}[H]
@@ -191,7 +175,7 @@ consumption island.
 \paragraph{Steady state of the full grid.}
 
 Newton's method converges from zero initial angles to a steady state with a maximum 
-angle difference of \SI{22.7}{\degree}, well below \SI{90}{\degree}. The exact 
+angle difference of \SI{22.7}{\degree}. The exact 
 sine-based flows are slightly higher than the linear dispatch flows: 37 of 4944 
 corridors (0.7\%) exceed their thermal limits, by at most 0.9\%, while 81 operate 
 above 95\% of their limits. This indicates very little spare transmission capacity 
@@ -443,17 +427,19 @@ locations may change under different operating conditions.
     However, before doing it, wwe had to consider other dispatch methods, and learned
     to make educated decisions about the methodology, based on the goal of the project.
     The second hardest part was to interpret the results of Kuramoto model simulations, 
-    because the behavior of the system is not always intuitive. I found if valuable to discuss the project with a person who is more competent in this field,
-    and get guidance on how ot move forward. 
+    because the behavior of the system is not always intuitive. I found it valuable to discuss the project with a person who is more competent in this field,
+    and get guidance on how ot move forward. The discussions with both professors and my partner were
+    essential to solidify my understanding of the model and dive deeper into some areas that remained 
+    uncertain.
 
     Something I found surprising was how well the linearised model approximates the nonlinear dynamics, 
     and how well the mode analysis explains the dynamics of the system. Network concepts
     we learned in the first part of the course, such as remoteness, connectivity, and bridges, were very useful to 
-    interpret the results. Electrical remoteness helped explain why the same 1000 MW loss
+    interpret the results. For example, electrical remoteness helped explain why the same 1000 MW loss
     has a different footprint depending on where the plant is, and connectivity showed that
     the weak spots of the grid are the single lines with no parallel partner. 
 
-    The Kuramoto model helped us capture the general dynamics of the system, but it fell short
+    There were still some parts that we couldn't resolve due to time constraints. The Kuramoto model helped us capture the general dynamics of the system, but it fell short
     in representing the engineering detail of a real grid. For instance, it has no voltage regulators or stabilisers,
     so the frequencies and decay rates we report belong to the model rather than to the real grid,
     and the damping is probably overstated. Since it treats every node in a simplified way,
@@ -463,7 +449,8 @@ locations may change under different operating conditions.
     Looking ahead, it could be interesting to study how the grid behaves under different dispatch scenarios, 
     and how the weak spots change with different operating conditions if we account for stated limitations.
     Through this project, I undoubtedly improved my ability to work with complex data, apply mathematical models,
-    interpret the results in a meaningful way, and communicate technical findings effectively.
+    interpret the results in a meaningful way, communicate technical findings effectively, and become
+    competent in a completely new field within a short period of time, which is crucial to my future career.
 
 
 \bibliographystyle{plainnat}
