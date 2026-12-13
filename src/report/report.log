@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.3.15)  13 DEC 2026 21:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.3.15)  13 DEC 2026 21:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -371,7 +371,7 @@ Package siunitx Info: Option "detect-all" has been deprecated in this release.
 (siunitx)             text-family-to-math = true, text-series-to-math = true"
 (siunitx)             as a replacement.
 
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 23.
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 25.
  (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/graphics/color.sty
 Package: color 2024/06/23 v1.3e Standard LaTeX Color (DPC)
  (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/graphics-cfg/color.cfg
@@ -392,24 +392,24 @@ LaTeX Warning: Label `fig:toy' multiply defined.
 )
 \openout1 = `report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 25.
+LaTeX Font Info:    ... okay on input line 25.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -466,17 +466,17 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 )) (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 23.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 25.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Info: Redefining \microtypecontext on input line 23.
-Package microtype Info: Applying patch `item' on input line 23.
-Package microtype Info: Applying patch `toc' on input line 23.
-Package microtype Info: Applying patch `eqnum' on input line 23.
-Package microtype Info: Applying patch `footnote' on input line 23.
-Package microtype Info: Applying patch `verbatim' on input line 23.
-LaTeX Info: Redefining \microtypesetup on input line 23.
+LaTeX Info: Redefining \microtypecontext on input line 25.
+Package microtype Info: Applying patch `item' on input line 25.
+Package microtype Info: Applying patch `toc' on input line 25.
+Package microtype Info: Applying patch `eqnum' on input line 25.
+Package microtype Info: Applying patch `footnote' on input line 25.
+Package microtype Info: Applying patch `verbatim' on input line 25.
+LaTeX Info: Redefining \microtypesetup on input line 25.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -487,117 +487,121 @@ Package microtype Info: No adjustment of character kerning.
  (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-Package hyperref Info: Link coloring ON on input line 23.
+Package hyperref Info: Link coloring ON on input line 25.
  (./report.out) (./report.out)
 \@outlinefile=\write3
 \openout3 = `report.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 25.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 27.
  (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 25.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 27.
  (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<figures/network_overview.png, id=37, 932.283pt x 392.886pt>
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+<figures/network_overview.png, id=38, 932.283pt x 392.886pt>
 File: figures/network_overview.png Graphic file (type png)
 <use figures/network_overview.png>
-Package pdftex.def Info: figures/network_overview.png  used on input line 96.
+Package pdftex.def Info: figures/network_overview.png  used on input line 98.
 (pdftex.def)             Requested size: 377.85419pt x 159.23785pt.
 
 
 [1
 
 {/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-<figures/output.png, id=63, 1135.296pt x 269.37pt>
+<figures/output.png, id=66, 1135.296pt x 269.37pt>
 File: figures/output.png Graphic file (type png)
 <use figures/output.png>
-Package pdftex.def Info: figures/output.png  used on input line 161.
+Package pdftex.def Info: figures/output.png  used on input line 163.
 (pdftex.def)             Requested size: 434.5298pt x 103.09738pt.
 
 
 [2{/opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./figures/network_overview.png>]
-<figures/toy_collapse_nt.png, id=80, 1628.0825pt x 364.36125pt>
+<figures/toy_collapse_nt.png, id=82, 1628.0825pt x 364.36125pt>
 File: figures/toy_collapse_nt.png Graphic file (type png)
 <use figures/toy_collapse_nt.png>
-Package pdftex.def Info: figures/toy_collapse_nt.png  used on input line 172.
+Package pdftex.def Info: figures/toy_collapse_nt.png  used on input line 174.
 (pdftex.def)             Requested size: 434.5298pt x 97.24466pt.
-<figures/toy_cascade_nt.png, id=81, 1661.20625pt x 364.36125pt>
+<figures/toy_cascade_nt.png, id=83, 1661.20625pt x 364.36125pt>
 File: figures/toy_cascade_nt.png Graphic file (type png)
 <use figures/toy_cascade_nt.png>
-Package pdftex.def Info: figures/toy_cascade_nt.png  used on input line 184.
+Package pdftex.def Info: figures/toy_cascade_nt.png  used on input line 186.
 (pdftex.def)             Requested size: 434.5298pt x 95.30434pt.
-<figures/traces_1.png, id=83, 678.024pt x 549.909pt>
+<figures/traces_1.png, id=85, 678.024pt x 549.909pt>
 File: figures/traces_1.png Graphic file (type png)
 <use figures/traces_1.png>
-Package pdftex.def Info: figures/traces_1.png  used on input line 211.
+Package pdftex.def Info: figures/traces_1.png  used on input line 213.
 (pdftex.def)             Requested size: 283.39244pt x 229.84421pt.
 
 
 [3 <./figures/output.png> <./figures/toy_collapse_nt.png> <./figures/toy_cascade_nt.png>]
-<figures/scatter_small.png, id=98, 520.344pt x 151.767pt>
+<figures/scatter_small.png, id=100, 520.344pt x 151.767pt>
 File: figures/scatter_small.png Graphic file (type png)
 <use figures/scatter_small.png>
-Package pdftex.def Info: figures/scatter_small.png  used on input line 237.
+Package pdftex.def Info: figures/scatter_small.png  used on input line 239.
 (pdftex.def)             Requested size: 434.5298pt x 126.74466pt.
 
 
 [4 <./figures/traces_1.png> <./figures/scatter_small.png>]
-<figures/severity_hist.png, id=111, 570.933pt x 267.399pt>
+<figures/severity_hist.png, id=113, 570.933pt x 267.399pt>
 File: figures/severity_hist.png Graphic file (type png)
 <use figures/severity_hist.png>
-Package pdftex.def Info: figures/severity_hist.png  used on input line 254.
+Package pdftex.def Info: figures/severity_hist.png  used on input line 256.
 (pdftex.def)             Requested size: 283.39244pt x 132.73216pt.
-<figures/severity_map.png, id=112, 544.434pt x 399.4122pt>
+<figures/severity_map.png, id=114, 544.434pt x 399.4122pt>
 File: figures/severity_map.png Graphic file (type png)
 <use figures/severity_map.png>
-Package pdftex.def Info: figures/severity_map.png  used on input line 261.
+Package pdftex.def Info: figures/severity_map.png  used on input line 263.
 (pdftex.def)             Requested size: 354.23695pt x 259.8891pt.
-<figures/dynamic_results.png, id=115, 1142.3478pt x 325.215pt>
+<figures/dynamic_results.png, id=117, 1142.3478pt x 325.215pt>
 File: figures/dynamic_results.png Graphic file (type png)
 <use figures/dynamic_results.png>
-Package pdftex.def Info: figures/dynamic_results.png  used on input line 272.
+Package pdftex.def Info: figures/dynamic_results.png  used on input line 274.
 (pdftex.def)             Requested size: 434.5298pt x 123.70207pt.
 
 
 [5 <./figures/severity_hist.png> <./figures/severity_map.png>]
-<figures/loss_of_synchronism.png, id=128, 1003.5894pt x 1076.823pt>
+<figures/loss_of_synchronism.png, id=130, 1003.5894pt x 1076.823pt>
 File: figures/loss_of_synchronism.png Graphic file (type png)
 <use figures/loss_of_synchronism.png>
-Package pdftex.def Info: figures/loss_of_synchronism.png  used on input line 292.
+Package pdftex.def Info: figures/loss_of_synchronism.png  used on input line 294.
 (pdftex.def)             Requested size: 401.47144pt x 430.77086pt.
 
 
 [6 <./figures/dynamic_results.png>]
-<figures/film_lost_synchronism.png, id=137, 865.3128pt x 243.309pt>
+<figures/film_lost_synchronism.png, id=139, 865.3128pt x 243.309pt>
 File: figures/film_lost_synchronism.png Graphic file (type png)
 <use figures/film_lost_synchronism.png>
-Package pdftex.def Info: figures/film_lost_synchronism.png  used on input line 301.
+Package pdftex.def Info: figures/film_lost_synchronism.png  used on input line 303.
 (pdftex.def)             Requested size: 434.5298pt x 122.1851pt.
-<figures/film_survivor.png, id=138, 865.3128pt x 243.309pt>
+<figures/film_survivor.png, id=140, 865.3128pt x 243.309pt>
 File: figures/film_survivor.png Graphic file (type png)
 <use figures/film_survivor.png>
-Package pdftex.def Info: figures/film_survivor.png  used on input line 302.
+Package pdftex.def Info: figures/film_survivor.png  used on input line 304.
 (pdftex.def)             Requested size: 434.5298pt x 122.1851pt.
 
 
 [7 <./figures/loss_of_synchronism.png>]
 
 [8 <./figures/film_lost_synchronism.png> <./figures/film_survivor.png>]
-<figures/nb4_shapes.png, id=163, 868.554pt x 513.774pt>
+<figures/nb4_shapes.png, id=165, 868.554pt x 513.774pt>
 File: figures/nb4_shapes.png Graphic file (type png)
 <use figures/nb4_shapes.png>
-Package pdftex.def Info: figures/nb4_shapes.png  used on input line 359.
+Package pdftex.def Info: figures/nb4_shapes.png  used on input line 361.
 (pdftex.def)             Requested size: 302.2819pt x 178.81229pt.
-<figures/nb4_location.png, id=168, 970.389pt x 318.645pt>
+<figures/nb4_location.png, id=170, 970.389pt x 318.645pt>
 File: figures/nb4_location.png Graphic file (type png)
 <use figures/nb4_location.png>
-Package pdftex.def Info: figures/nb4_location.png  used on input line 405.
+Package pdftex.def Info: figures/nb4_location.png  used on input line 407.
 (pdftex.def)             Requested size: 401.47144pt x 131.83165pt.
 
 
@@ -618,18 +622,18 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 6DDFA2FA0644F0432C867E68BC93B27D;869.
  ) 
 Here is how much of TeX's memory you used:
- 18324 strings out of 473190
- 355769 string characters out of 5704335
- 755345 words of memory out of 5000000
- 41322 multiletter control sequences out of 15000+600000
- 576022 words of font info for 82 fonts, out of 8000000 for 9000
+ 18331 strings out of 473190
+ 355882 string characters out of 5704335
+ 755409 words of memory out of 5000000
+ 41328 multiletter control sequences out of 15000+600000
+ 576335 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,9n,80p,1587b,1159s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb>
-Output written on report.pdf (11 pages, 5038505 bytes).
+</opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></opt/homebrew/Cellar/texlive/20250308_1/share/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb>
+Output written on report.pdf (11 pages, 5063469 bytes).
 PDF statistics:
- 296 PDF objects out of 1000 (max. 8388607)
- 210 compressed objects within 3 object streams
+ 302 PDF objects out of 1000 (max. 8388607)
+ 214 compressed objects within 3 object streams
  60 named destinations out of 1000 (max. 500000)
- 10871 words of extra memory for PDF output out of 12000 (max. 10000000)
+ 11383 words of extra memory for PDF output out of 12000 (max. 10000000)
 
