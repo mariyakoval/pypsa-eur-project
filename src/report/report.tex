@@ -31,13 +31,51 @@ Kuramoto model on a realistic network of the continental European grid, and we f
 on network structure and statistics rather than engineering detail.
 
 \section{Literature review}
-% TODO: to be written.
+
+To study power-grid synchronization, researchers commonly 
+represent the grid as a network of second-order phase oscillators with damping and 
+forcing terms. A recurring finding is that the response to a disturbance depends strongly
+on where it occurs. Pagnier and Jacquod~\cite{pagnier2019inertia} used a model of the
+continental European grid (PanTaGruEl) to simulate power losses and
+found that the largest rate of change of frequency (RoCoF) and
+frequency excursions occur for faults located where the slowest
+Laplacian modes are large, such as Iberia and the Balkans. Faults in the strongly connected 
+centre, for example, near Belgium, eastern France, western Germany, and Switzerland, stay local.
+Therefore, disturbances may be visible in distant regions, but remain undectected in the area in between.
+According to Fritzsch and Jacquod~\cite{fritzsch2022long}, large
+groups of buses swing together in these slow oscillations because the
+lowest-frequency Laplacian modes act over wide regions and average
+out local differences in inertia and damping. 
+
+The structural view of the network also helps identify where inertia
+matters most for assessing and mitigating vulnerability. Pagnier and
+Jacquod~\cite{pagnier2019inertia} find that dropping inertia inside the
+Fiedler area worsens the response far more than dropping it elsewhere,
+while their matrix-perturbation analysis~\cite{pagnier2019optimal} shows
+that a homogeneous inertia distribution is already near-optimal
+globally. Therefore, making extra primary control on the slow modes 
+is far more effective for mitigating frequency disturbances than redistributing inertia.
+
+Where loss of synchrony happens is tied to the network layout too.
+In a model of continental Europe, Mart\'inez-Barbeito
+et al.~\cite{martinezbarbeito2025transmission} show that pushing large
+power transfers across regions runs into phase-difference limits
+(past $\pi/2$, power flow falls back instead of rising) and splits
+the system, around the Pyrenees and the Balkans in particular. 
+In addition to that, Tyloo et al.~\cite{tyloo2019key} use resistance
+centralities to rank locally vulnerable nodes, showing that electrically
+peripheral nodes, concentrated in regions like Spain and the
+Balkans, trigger the largest grid-wide excursions when perturbed. These
+studies indicate that vulnerability in the continental European grid is
+location-dependent and governed by network topology and slow
+eigenmodes, motivating our tests of line outages, generator losses,
+and modal structure.
 
 \section{Network construction and data preparation}
 \label{sec:network}
 
 \paragraph{Data.}
-We use PanTaGruEl \cite{pagnier2019inertia,tyloo2019key,pantagruel_zenodo}, an open model 
+We use PanTaGruEl \cite{pagnier2019inertia,tyloo2019key}, an open model 
 of the synchronous grid of continental Europe without Great Britain, the Nordic and the 
 Baltic grids. It has 3809 buses, 7343 line records (transformers included) and 618 
 generators, with coordinates, demand, reactance, thermal limits, and inertia and 
@@ -420,11 +458,11 @@ locations may change under different operating conditions.
     the load dynamics and protection are not captured. However,it gave a good baseline to start the
     investigation of weak parts of the grid.
 
-    Looking ahead, it qould be interesting to study how the grid behaves under different dispatch scenarios, 
+    Looking ahead, it could be interesting to study how the grid behaves under different dispatch scenarios, 
     and how the weak spots change with different operating conditions if we account for stated limitations.
     Through this project, I undoubtedly improved my ability to work with complex data, apply mathematical models,
     interpret the results in a meaningful way, and communicate technical findings effectively.
-    
+
 
 \bibliographystyle{plainnat}
 \bibliography{references}
