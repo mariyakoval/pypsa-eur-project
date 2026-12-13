@@ -8,6 +8,7 @@ How do disturbances spread through the European electricity grid, and where is i
 Generation dispatch is not included in the dataset, so we compute it with a DC optimal power flow.
 
 # Project structure
+```
 pypsa-eur-project/
 ├── src/
 │ ├── data/ # PanTaGruEl input data
@@ -20,6 +21,7 @@ pypsa-eur-project/
 │ ├── pantagruel_model.py # Shared model code (network, swing equation)
 │ └── outage_maps.gif # Animation of outage spreading on the map
 └── README.md
+```
 
 ## What we did
 1. **Network construction and validation:** build the graph, check parameters against the reference model, compute dispatch via DC-OPF.
