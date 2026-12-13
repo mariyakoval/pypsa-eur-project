@@ -7,6 +7,20 @@ How do disturbances spread through the European electricity grid, and where is i
 [PanTaGruEl](https://doi.org/10.1371/journal.pone.0213550), a model of the synchronous grid of continental Europe.
 Generation dispatch is not included in the dataset, so we compute it with a DC optimal power flow.
 
+# Project structure
+pypsa-eur-project/
+├── src/
+│ ├── data/ # PanTaGruEl input data
+│ ├── outputs/ # Generated results and figures
+│ ├── report/ # Project report
+│ ├── 01_network_construction.ipynb # Graph construction, dispatch
+│ ├── 02_dynamics_baseline.ipynb # Toy grid, full-grid steady state, generator loss
+│ ├── 03_line_outages.ipynb # Screening of line outages
+│ ├── 04_frequency_oscillations.ipynb # Linearisation, oscillation modes
+│ ├── pantagruel_model.py # Shared model code (network, swing equation)
+│ └── outage_maps.gif # Animation of outage spreading on the map
+└── README.md
+
 ## What we did
 1. **Network construction and validation:** build the graph, check parameters against the reference model, compute dispatch via DC-OPF.
 2. **Baseline dynamics:** test on a toy grid (phase shift, overload, line outage), then find the full-grid steady state.
